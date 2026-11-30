@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Νάνο στην τρώγλη</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🫏</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;800&family=Newsreader:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f2efe8;--fg:#1a2430;--mut:#55636f;--ac:#b4530a;--dot:#1b6fb8;--card:#fffdf8;--bd:rgba(26,36,48,.25);color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10171f;--fg:#e8edf2;--mut:#9aa8b5;--ac:#ffb454;--dot:#8cc8ff;--card:#18222d;--bd:rgba(232,237,242,.25);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#10171f;--fg:#e8edf2;--mut:#9aa8b5;--ac:#ffb454;--dot:#8cc8ff;--card:#18222d;--bd:rgba(232,237,242,.25);color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:19px/1.5 Newsreader,Georgia,serif}
+.wrap{max-width:62rem;margin:0 auto;padding:1.5rem 4vw 3rem}
+h1{font:800 clamp(2rem,6vw,3.6rem)/1 'Bricolage Grotesque',system-ui,sans-serif;letter-spacing:-.02em;margin:0 0 .4rem}
+.sub{color:var(--mut);margin:0 0 1rem}
+.scene{border:2px solid var(--fg);border-radius:12px;overflow:hidden;position:relative}
+svg{display:block;width:100%;height:auto}
+#sky{transition:fill 1.6s}
+.ink{stroke:#0e1a26;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;fill:none}
+.lbl{font:700 20px 'Bricolage Grotesque',system-ui,sans-serif;fill:#0e1a26;text-anchor:middle}
+.act{cursor:pointer}.act:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.act:hover .ink,.act:hover .dk{stroke-width:3.2}
+canvas.w{display:block;width:100%;aspect-ratio:560/260;border:1px solid var(--bd);border-radius:10px;margin:.8rem 0 .6rem}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin:.8rem 0}
+.out{min-height:3.4em;border-left:3px solid var(--ac);padding-left:.8rem}
+.hint{color:var(--mut);font-size:.95rem}
+.ana-h{font:800 clamp(1.7rem,4.5vw,2.5rem)/1.1 'Bricolage Grotesque',system-ui,sans-serif;letter-spacing:-.02em;margin:2.4rem 0 .3rem}
+.ana .panel{margin-top:1rem}.ana ul{padding-left:1.1rem;margin:.6rem 0}.ana li{margin:.3rem 0}
+#gh{font:500 1rem 'Bricolage Grotesque',system-ui,sans-serif;color:var(--ac)}
+#dots{display:flex;flex-wrap:wrap;gap:4px;margin:.5rem 0}#dots i{width:11px;height:11px;border-radius:50%;background:var(--dot)}#dots i.p{background:var(--ac)}
+.fin{text-align:center;padding:2rem 1.4rem}.fin h2{font-size:clamp(2rem,6vw,3.4rem);color:var(--ac);margin:0 0 .5rem}.fin p{max-width:36rem;margin:.5rem auto;font-size:1.2rem}
+.dk{stroke:#0e1a26;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+#door{transition:transform .5s;transform-origin:440px 344px}
+.cl{transition:opacity 1.6s}
+@keyframes drift{from{transform:translateX(-30px)}to{transform:translateX(30px)}}
+#cl1,#cl2,#cl3{animation:drift 14s ease-in-out infinite alternate}#cl2{animation-duration:19s}#cl3{animation-duration:23s}
+.bar{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin:.8rem 0}
+button{font:500 1rem 'Bricolage Grotesque',system-ui,sans-serif;color:var(--fg);background:var(--card);border:1.5px solid var(--fg);border-radius:99px;padding:.4rem 1.1rem;cursor:pointer}
+button[aria-pressed=true],button:hover{background:var(--fg);color:var(--bg)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--ac);outline-offset:3px}
+#st{color:var(--mut);font-size:1rem;margin:.2rem 0 1rem}
+.panel{background:var(--card);border:1.5px solid var(--bd);border-radius:12px;padding:1.2rem 1.4rem}
+.panel h2{font:800 1.5rem 'Bricolage Grotesque',system-ui,sans-serif;margin:0 0 .4rem}
+.ctl{display:grid;grid-template-columns:auto 1fr auto;gap:.3rem .8rem;align-items:center;font:500 .95rem 'Bricolage Grotesque',system-ui,sans-serif;max-width:30rem}
+.ctl output{min-width:2ch;text-align:right;color:var(--ac)}
+input[type=range]{width:100%;accent-color:var(--ac)}
+select{font:inherit;padding:.2rem .4rem;background:var(--card);color:var(--fg);border:1.5px solid var(--fg);border-radius:6px}
+.ro{font:500 1.05rem 'Bricolage Grotesque',system-ui,sans-serif;color:var(--ac);margin:.7rem 0 .3rem}
+#sw{height:18px;border-radius:9px;border:1px solid var(--bd);margin-top:.4rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Νάνο στην τρώγλη</h1>
+<p class="sub">Ο καιρός αλλάζει. Οι υπολογισμοί γίνονται εδώ, για λόγους απροσδιόριστους.</p>
+
+<div class="scene">
+<svg viewBox="0 0 800 450" role="img" aria-label="Ζούγκλα: ο μογλης, μια άσχημη τρώγλη καλύβα με πινακίδα στην πόρτα και ένας γάιδαρος">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0e1a26"/></marker></defs>
+<rect id="sky" width="800" height="450" fill="#bfe6ff"/>
+<g id="sun" class="cl"><circle cx="670" cy="70" r="30" fill="#ffd84d" class="ink"/><path class="ink" d="M670 22v-12M670 118v12M622 70h-12M718 70h12M636 36l-8-8M704 104l8 8M704 36l8-8M636 104l-8 8"/></g>
+<g class="cl" id="cls">
+<g id="cl1"><path class="ink" fill="#f7fafc" d="M90 100q-30 0-30-22t30-22q8-22 38-18q22-14 44 6q36-2 36 24t-34 22z"/></g>
+<g id="cl2"><path class="ink" fill="#f7fafc" d="M360 70q-26 0-26-18t26-18q8-18 32-14q18-10 36 6q30 0 30 20t-28 18z"/></g>
+<g id="cl3"><path class="ink" fill="#f7fafc" d="M540 140q-24 0-24-16t24-16q8-16 28-12q16-8 32 6q26 0 26 18t-26 16z"/></g></g>
+<path class="ink" fill="#7bb36b" d="M20 372q-8-90 40-150q-6 70 10 150zM60 372q10-70 60-110q-20 50-24 110zM780 372q8-90-30-140q4 70-14 140z"/>
+<path class="ink" fill="#d9c9a0" d="M0 370H800V450H0z"/>
+<path class="ink" d="M0 370H800M30 386l8-8M180 392l8-8M330 384l8-8M610 392l8-8M760 384l8-8"/>
+
+<g id="boy" class="act" tabindex="0" role="button" aria-label="Μογλης: υπολογιστής γραφενίου">
+<text class="lbl" x="150" y="168">μογλης</text><path class="ink" marker-end="url(#ar)" d="M150 178V222"/>
+<circle class="ink" cx="150" cy="246" r="20" fill="#f0c9a0"/>
+<path class="ink" fill="#0e1a26" d="M130 242q4-28 21-26q19-2 21 26q-10-12-22-10q-12 0-20 10z"/>
+<path class="ink" d="M150 266V318M150 280L128 302M150 280L172 296M150 318L136 366M150 318L166 366"/>
+<path class="ink" fill="#b4530a" d="M142 308H158L162 332H138z"/>
+<path class="ink" stroke="#2f7a2f" d="M172 296q14-12 8-30q-6 14 4 24"/>
+<circle cx="143" cy="246" r="2" fill="#0e1a26"/><circle cx="157" cy="246" r="2" fill="#0e1a26"/><path class="ink" d="M144 255q6 5 12 0"/>
+</g>
+
+<g id="hut" class="act" tabindex="0" role="button" aria-label="Τρώγλη: υπολογιστής ατόμων">
+<text class="lbl" x="470" y="140">τρωγλη very nasty</text><path class="ink" marker-end="url(#ar)" d="M470 150V182"/>
+<path class="ink" fill="#9b7b52" d="M378 370L388 264L542 255L550 370z"/>
+<path class="ink" fill="#6b5a3e" d="M356 272L452 186L576 268L542 255L388 264z"/>
+<path class="ink" d="M400 220l30 16M470 205l-14 30M520 240l30 14M392 300l22 14M520 330l-26 8M410 350l12-10"/>
+<rect class="ink" x="392" y="272" width="140" height="36" fill="#d8bf8c" transform="rotate(-2 462 290)"/>
+<text x="462" y="287" text-anchor="middle" style="font:600 11.5px Newsreader,Georgia,serif;fill:#0e1a26">ο τελευταίος να κλείσει</text>
+<text x="462" y="301" text-anchor="middle" style="font:600 11.5px Newsreader,Georgia,serif;fill:#0e1a26">την πόρτα</text>
+<rect class="ink" x="500" y="318" width="32" height="26" fill="#3a2a1a" transform="rotate(5 516 331)"/>
+<rect x="440" y="318" width="44" height="52" fill="#20150f"/>
+<g id="door" class="act" tabindex="0" role="button" aria-label="Πόρτα: άνοιξε ή κλείσε"><path class="ink" fill="#7a5a34" d="M440 318H484L482 370H440z"/><circle cx="476" cy="346" r="2.5" fill="#0e1a26"/></g><rect id="dh" x="428" y="306" width="68" height="64" fill="#000" fill-opacity="0" style="cursor:pointer"/>
+</g>
+
+<g id="donkey" class="act" tabindex="0" role="button" aria-label="Υπολογιστής κβαντικών τελειών">
+<text class="lbl" x="610" y="216">γάιδαρος του καζά</text><path class="ink" marker-end="url(#ar)" d="M672 226V266"/>
+<defs><path id="dkb" d="M634 296C650 284 690 286 706 282C716 276 724 262 734 252C748 254 764 266 778 282Q790 292 788 304Q784 314 772 312C762 310 754 300 746 292C738 300 732 312 730 322Q728 336 708 336Q672 342 646 332C628 326 624 304 634 296Z"/><clipPath id="dkc"><use href="#dkb"/></clipPath></defs>
+<!-- far ear + far legs -->
+<path class="dk" fill="#857f79" d="M728 258C718 238 720 218 728 210C738 220 740 240 738 256Z"/>
+<path class="dk" fill="#857f79" d="M668 332L681 332L679 350L681 362L681 370L668 370L668 362L667 350Z"/>
+<path class="dk" fill="#857f79" d="M694 330L707 330L706 350L708 362L708 370L695 370L695 362L694 350Z"/>
+<path d="M668 362H681L682 370H667ZM695 362H708L709 370H694Z" fill="#2e2620" stroke="#0e1a26" stroke-width="1.6" stroke-linejoin="round"/>
+<!-- near legs -->
+<path class="dk" fill="#9c9690" d="M709 328L723 324L722 350L724 362L724 370L710 370L710 362L709 350Z"/>
+<path class="dk" fill="#9c9690" d="M641 318L666 326L662 348L666 362L666 370L651 370L651 362L648 346C640 338 637 328 641 318Z"/>
+<path d="M710 362H724L725 370H709ZM651 362H666L667 370H650Z" fill="#2e2620" stroke="#0e1a26" stroke-width="1.6" stroke-linejoin="round"/>
+<!-- body -->
+<use href="#dkb" fill="#9c9690"/>
+<g clip-path="url(#dkc)">
+<path d="M630 324Q690 334 736 316L736 350L630 350Z" fill="#cfc8bd"/>
+<path d="M762 288Q792 288 792 306Q788 318 770 316Q760 304 762 288Z" fill="#e6dfd3"/>
+<path d="M640 292Q670 287 700 284" stroke="#4a423b" stroke-width="4" fill="none"/>
+<path d="M702 286L706 318" stroke="#4a423b" stroke-width="4" fill="none"/>
+</g>
+<!-- tail -->
+<path class="ink" d="M634 298C620 304 615 326 619 340"/>
+<path class="dk" fill="#4a423b" d="M619 334Q612 344 617 354Q625 352 624 338Z"/>
+<!-- mane -->
+<path class="dk" fill="#4a423b" d="M706 281L704 271L711 275L712 265L718 270L720 260L726 265L729 255L734 252L728 263L718 275Z"/>
+<!-- blanket (colour driven by quantum-dot size) -->
+<path id="blk" class="dk" fill="#ff6f3c" d="M654 292Q680 283 705 289L703 321Q680 330 658 321Z"/>
+<path class="ink" d="M659 316Q680 323 702 317"/>
+<use href="#dkb" class="ink"/>
+<!-- near ear -->
+<path class="dk" fill="#9c9690" d="M736 256C734 234 742 216 752 208C760 220 758 244 750 262Z"/>
+<path fill="#d8c3b4" d="M741 254C741 238 745 224 751 216C755 228 754 244 749 257Z"/>
+<!-- face -->
+<ellipse cx="763" cy="277" rx="5.5" ry="4.2" fill="#e6dfd3" stroke="#0e1a26" stroke-width="1.4"/>
+<circle cx="764" cy="277" r="2.4" fill="#0e1a26"/>
+<ellipse cx="783" cy="299" rx="1.8" ry="2.6" fill="#0e1a26"/>
+<path class="ink" stroke-width="1.6" d="M777 311Q782 310 785 306M752 292Q758 296 764 296"/>
+</g>
+<g id="bub" opacity="0" pointer-events="none"><rect class="dk" fill="#fff" x="600" y="134" width="190" height="28" rx="9"/><path class="dk" fill="#fff" d="M758 162L776 162L768 196Z"/><rect x="759" y="159" width="16" height="5" fill="#fff"/><text id="bt" x="695" y="153" text-anchor="middle" style="font:700 13px Newsreader,Georgia,serif;fill:#0e1a26"></text></g>
+<rect id="flash" width="800" height="450" fill="#fff" opacity="0" pointer-events="none"/>
+<g id="rain" class="ink" stroke="#3b5f86" stroke-width="1.6" pointer-events="none"></g>
+</svg>
+</div>
+
+<div class="bar">
+<button id="wb">Άλλαξε καιρό</button><span id="wn"></span>
+</div>
+<p id="st" aria-live="polite"></p>
+<div class="bar"><button id="gs">Παίξε: φύλαξε την τρώγλη</button><span id="gh" aria-live="polite"></span></div>
+
+<div class="bar" role="group" aria-label="Υπολογιστές">
+<button data-p="a" aria-pressed="true">μογλης</button><button data-p="b" aria-pressed="false">τρώγλη</button>
+</div>
+
+<div class="panel" id="pa">
+<h2>μογλης: τύλιξε το γραφένιο</h2>
+<p>Ο μογλης τυλίγει γραφένιο σαν κληματσίδα. Το γραφένιο είναι ένα εξαγωνικό πλέγμα με διανύσματα a₁ και a₂. Διάλεξε ακέραιους (n, m): το διάνυσμα C = n·a₁ + m·a₂ γίνεται η περιφέρεια του σωλήνα όταν το φύλλο τυλιχτεί.</p>
+<canvas class="w" id="gc" width="560" height="260" role="img" aria-label="Πλέγμα γραφενίου με το διάνυσμα C"></canvas>
+<div class="ctl"><label for="n">n</label><input id="n" type="range" min="0" max="15" value="10"><output id="no"></output>
+<label for="m">m</label><input id="m" type="range" min="0" max="15" value="10"><output id="mo"></output></div>
+<p class="ro" id="ra"></p><p class="sub">Κανόνας: μέταλλο όταν το (n − m) διαιρείται με το 3. Γωνία χειραλιότητας θ = atan(√3·m / (2n + m)).</p>
+</div>
+
+<div class="panel" id="pb" hidden>
+<h2>τρώγλη: πόσα άτομα έχει ένα νανοκαρφί;</h2>
+<p>Όλα στην τρώγλη κρατιούνται με νανοκαρφιά. Διάλεξε υλικό και διάμετρο: μετράμε τα άτομα και το ποσοστό στην επιφάνεια.</p>
+<div class="ctl"><label for="mt">υλικό</label><select id="mt"></select><span></span><label for="d">d (nm)</label><input id="d" type="range" min="1" max="20" step=".5" value="4"><output id="do"></output></div>
+<p class="ro" id="rb"></p>
+</div>
+
+<div class="panel" id="pc" hidden>
+<h2>Το φορτίο που αλλάζει χρώμα</h2>
+<p>Ο γάιδαρος κουβαλά κβαντικές τελείες CdSe. Όταν ένα ηλεκτρόνιο κλείνεται σε νανοκρύσταλλο, η ενέργειά του ανεβαίνει όσο στενεύει το κουτί (E ∼ 1/d²). Μικρότερη τελεία, πιο μπλε φως· μεγαλύτερη, πιο κόκκινο. Η διασπορά μεγέθους (στατιστική) θολώνει το χρώμα.</p>
+<canvas class="w" id="qc" width="560" height="260" role="img" aria-label="Κουτί δυναμικού και κύμα του ηλεκτρονίου"></canvas>
+<div class="ctl"><label for="q">d (nm)</label><input id="q" type="range" min="2" max="8" step=".1" value="4"><output id="qo"></output>
+<label for="s">σ (%)</label><input id="s" type="range" min="1" max="15" value="5"><output id="so"></output></div>
+<p class="ro" id="rc"></p><div id="sw"></div>
+</div>
+
+<div class="ana">
+<h2 class="ana-h">Η ανάλυση</h2>
+<p class="sub">Από την τρώγλη στο εργαστήριο: ίδιοι υπολογισμοί, με λέξεις, σχήματα και αριθμούς. Η φυσική, η χημεία, η γεωμετρία, η άλγεβρα και η γλώσσα γίνονται ένα.</p>
+
+<div class="panel">
+<h2>Οι λέξεις του μικρού</h2>
+<p>Κάθε λέξη της νανοτεχνολογίας κουβαλά μια ιστορία. Πάτησε μία.</p>
+<div class="chips" id="chips"></div>
+<p class="out" id="chipOut" aria-live="polite"></p>
+</div>
+
+<div class="panel">
+<h2>Χημεία και τοπολογία: ένας άνθρακας, πολλά σχήματα</h2>
+<p>Τέσσερα υλικά από το ίδιο στοιχείο. Και η τοπολογία βάζει όριο: κάθε κλειστό φουλερένιο έχει ακριβώς 12 πεντάγωνα. Τράβηξε το n και έλεγξε τον τύπο του Euler.</p>
+<ul><li>Διαμάντι: sp³, τέσσερις γείτονες, σκληρό και μονωτής.</li><li>Γραφένιο: sp², τρεις γείτονες σε εξάγωνα, πάχος ενός ατόμου, εξαιρετικός αγωγός.</li><li>Νανοσωλήνας: τυλιγμένο γραφένιο· το (n, m) αποφασίζει αν είναι μέταλλο ή ημιαγωγός.</li><li>C₆₀: 12 πεντάγωνα και 20 εξάγωνα, σαν μπάλα ποδοσφαίρου.</li></ul>
+<div class="ctl"><label for="cn">n</label><input id="cn" type="range" min="20" max="100" step="2" value="60"><output id="cno"></output></div>
+<p class="ro" id="cro"></p><div id="dots" aria-hidden="true"></div>
+</div>
+
+<div class="panel fin">
+<h2>Τα άτομα είναι το αλφάβητο.</h2>
+<p>Η φυσική λέει τι επιτρέπεται, η χημεία πώς δένει, η γεωμετρία τι σχήμα παίρνει, η άλγεβρα πόσα χρειάζονται και η γλώσσα πώς θα το πούμε. Μαζί, η ύλη γίνεται κάτι που γράφουμε.</p>
+<p class="hint" style="font-size:.9rem;margin-top:1.4rem">Απλοποιημένα μοντέλα· οι τιμές είναι ενδεικτικές.</p>
+</div>
+</div>
+</div>
+
+<script>
+const $=i=>document.getElementById(i),f=(x,k)=>x.toFixed(k).replace('.',','),N=x=>Math.round(x).toLocaleString('el-GR');
+/* weather */
+const W=[{n:'☀️ ήλιος',sky:'#bfe6ff',sun:1,cl:0,rain:0},{n:'☁️ συννεφιά',sky:'#cfd8e0',sun:0,cl:1,rain:0},{n:'🌧️ βροχή',sky:'#a3b1be',sun:0,cl:1,rain:55},{n:'⛈️ καταιγίδα',sky:'#7e8a97',sun:0,cl:1,rain:110}];
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let wi=0,door=false,drops=[],R=$('rain');
+for(let i=0;i<110;i++){const l=document.createElementNS('http://www.w3.org/2000/svg','line');R.appendChild(l);drops.push({l,x:Math.random()*820,y:Math.random()*370,v:9+Math.random()*7})}
+function setW(i){wi=i%4;const w=W[wi];$('sky').setAttribute('fill',w.sky);$('sun').style.opacity=w.sun;$('cls').style.opacity=w.cl;
+ drops.forEach((d,k)=>d.l.setAttribute('opacity',k<w.rain?.8:0));$('wn').textContent=w.n;status()}
+function status(){const r=W[wi].rain>0;$('st').textContent=door?(r?'Η πόρτα είναι ανοιχτή και μπαίνει νερό. Ο τελευταίος την ξέχασε.':'Η πόρτα είναι ανοιχτή. Με τέτοιον καιρό, ας πούμε ότι περνάει.'):'Η πόρτα είναι κλειστή. Ο τελευταίος έκανε τη δουλειά του.'}
+function tick(){
+ for(const d of drops){d.y+=d.v*(still?0:1);d.x-=2*(still?0:1);if(d.y>372){d.y=-10;d.x=Math.random()*840}if(d.x<-10)d.x=810;
+  d.l.setAttribute('x1',d.x);d.l.setAttribute('y1',d.y);d.l.setAttribute('x2',d.x-4);d.l.setAttribute('y2',d.y+14)}
+ if(wi===3&&!still&&Math.random()<.008){const fl=$('flash');fl.setAttribute('opacity',.85);setTimeout(()=>fl.setAttribute('opacity',0),90)}
+ requestAnimationFrame(tick)}
+$('wb').onclick=()=>setW(wi+1);
+if(!still)setInterval(()=>setW(wi+1),11000);
+function setDoor(v){door=v;$('door').style.transform=v?'scaleX(.18)':'scaleX(1)';status()}
+$('door').onclick=e=>{e.stopPropagation();setDoor(!door)};
+$('dh').onclick=$('door').onclick;
+$('door').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();e.stopPropagation();$('door').onclick(e)}};
+/* panels */
+function show(p){['a','b','c'].forEach(k=>{$('p'+k).hidden=k!==p;document.querySelector('[data-p='+k+']')?.setAttribute('aria-pressed',k===p)})}
+document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>show(b.dataset.p));
+[['boy','a'],['hut','b'],['donkey','c']].forEach(([id,p])=>{const e=$(id);e.onclick=()=>{show(p);$('p'+p).scrollIntoView({behavior:still?'auto':'smooth',block:'nearest'})};e.onkeydown=ev=>{if(ev.target===e&&(ev.key==='Enter'||ev.key===' ')){ev.preventDefault();e.onclick()}}});
+/* A: chirality */
+function dA(){const n=+$('n').value,m=+$('m').value;$('no').textContent=n;$('mo').textContent=m;drawG(n,m);
+ if(!n&&!m){$('ra').textContent='Διάλεξε n ή m μεγαλύτερο από 0.';return}
+ const d=.246*Math.sqrt(n*n+n*m+m*m)/Math.PI,th=Math.atan2(Math.sqrt(3)*m,2*n+m)*180/Math.PI;
+ $('ra').textContent=`(${n}, ${m}) · διάμετρος ${f(d,2)} nm · θ = ${f(th,1)}° · ${(n-m)%3===0?'μεταλλικός':'ημιαγωγός'} · ${N(1e5/d)} φορές πιο λεπτός από μια τρίχα`}
+/* B: atoms */
+const MAT=[['χρυσός (Au)',19.3,196.97,1],['πυρίτιο (Si)',2.33,28.09,1],['CdSe',5.82,191.4,2],['διαμάντι (C)',3.51,12.011,1]];
+$('mt').innerHTML=MAT.map(x=>'<option>'+x[0]+'</option>').join('');
+function dB(){const x=MAT[$('mt').selectedIndex],d=+$('d').value;$('do').textContent=f(d,1);const R=d/2,k=6.022e23;
+ const n=4/3*Math.PI*Math.pow(R*1e-7,3)*x[1]/x[2]*k*x[3],a=Math.cbrt(x[2]/(x[1]*k*x[3]))*1e7,s=R>a?1-Math.pow(1-a/R,3):1;
+ $('rb').textContent=`${x[0]}, ${f(d,1)} nm: ≈ ${N(n)} άτομα · ≈ ${Math.round(s*100)}% στην επιφάνεια`}
+/* C: quantum dot + statistics */
+function wl(w){w=Math.max(380,Math.min(780,w));let r=0,g=0,b=0;
+ if(w<440){r=(440-w)/60;b=1}else if(w<490){g=(w-440)/50;b=1}else if(w<510){g=1;b=(510-w)/20}else if(w<580){r=(w-510)/70;g=1}else if(w<645){r=1;g=(645-w)/65}else r=1;
+ return 'rgb('+[r,g,b].map(v=>Math.round(255*Math.pow(v,.8))).join()+')'}
+const lam=d=>1239.84/(1.74+1.9/((d/2)*(d/2)));
+function erf(x){const t=1/(1+.3275911*x);return 1-(((((1.061405429*t-1.453152027)*t)+1.421413741)*t-.284496736)*t+.254829592)*t*Math.exp(-x*x)}
+function dC(){const d=+$('q').value,s=+$('s').value/100;$('qo').textContent=f(d,1);$('so').textContent=Math.round(s*100);
+ const l=lam(d),lo=lam(d*(1-s)),hi=lam(d*(1+s)),p=erf(.1/(s*Math.SQRT2));
+ drawQ();$('blk').setAttribute('fill',wl(l));$('sw').style.background=`linear-gradient(90deg,${wl(lo)},${wl(l)},${wl(hi)})`;
+ $('rc').textContent=`d = ${f(d,1)} nm → E = ${f(1239.84/l,2)} eV → λ ≈ ${N(l)} nm · με σ = ${Math.round(s*100)}%: από ${N(lo)} έως ${N(hi)} nm (±1σ) · ${f(p*100,1)}% των τελειών εντός ±10% του μεγέθους`}
+['n','m'].forEach(i=>$(i).oninput=dA);$('mt').onchange=dB;$('d').oninput=dB;$('q').oninput=dC;$('s').oninput=dC;
+
+/* analysis: shared helpers */
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+function cvs(id){const c=$(id),d=Math.min(devicePixelRatio||1,2),w=560,h=260;c.width=w*d;c.height=h*d;const x=c.getContext('2d');x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,w,h);return[x,w,h]}
+/* geometry + algebra: graphene lattice and chiral vector C = n·a1 + m·a2 */
+function drawG(n,m){
+ const[x,W,H]=cvs('gc'),dot=css('--dot'),hot=css('--ac');
+ const Cx=n+m/2,Cy=m*.866,s=Math.min(34,W*.8/Math.max(Cx,1.5),H*.72/Math.max(Cy,1.5)),ox=W*.1,oy=H*.88;
+ const P=(a,b)=>[ox+a*s,oy-b*s];
+ x.strokeStyle=dot;x.fillStyle=dot;x.lineWidth=1.2;x.globalAlpha=.55;
+ for(let i=-16;i<42;i++)for(let j=-4;j<26;j++){
+  const ax=i+j*.5,ay=j*.866;if(ax*s+ox<-20||ax*s+ox>W+20||oy-ay*s<-20||oy-ay*s>H+20)continue;
+  const[px,py]=P(ax,ay);
+  for(const[dx,dy]of[[.5,.2887],[-.5,.2887],[0,-.5774]]){const[qx,qy]=P(ax+dx,ay+dy);x.beginPath();x.moveTo(px,py);x.lineTo(qx,qy);x.stroke()}
+  x.beginPath();x.arc(px,py,2.2,0,6.283);x.fill()}
+ x.globalAlpha=1;if(!n&&!m)return;
+ const[ex,ey]=P(Cx,Cy);x.strokeStyle=hot;x.fillStyle=hot;x.lineWidth=3;x.beginPath();x.moveTo(ox,oy);x.lineTo(ex,ey);x.stroke();
+ x.beginPath();x.arc(ex,ey,5,0,6.283);x.fill();x.beginPath();x.arc(ox,oy,5,0,6.283);x.fill();x.font='700 15px system-ui';x.fillText('C',(ox+ex)/2+8,(oy+ey)/2-8)}
+/* physics: particle in a box (quantum confinement) */
+function drawQ(){
+ const d=+$('q').value,R=d/2,E=1.74+1.9/(R*R),lam=1239.84/E,col=wl(lam);
+ const[x,W,H]=cvs('qc'),bw=(d/8)*(W-60),x0=(W-bw)/2,base=H*.82,amp=H*.55;
+ const g=x.createRadialGradient(W/2,H/2,5,W/2,H/2,W*.45);g.addColorStop(0,col);g.addColorStop(1,'transparent');
+ x.globalAlpha=.35;x.fillStyle=g;x.fillRect(0,0,W,H);x.globalAlpha=1;
+ x.strokeStyle=css('--fg');x.lineWidth=2.5;x.beginPath();x.moveTo(x0,H*.1);x.lineTo(x0,base);x.lineTo(x0+bw,base);x.lineTo(x0+bw,H*.1);x.stroke();
+ x.strokeStyle=col;x.lineWidth=5;x.shadowColor=col;x.shadowBlur=14;x.beginPath();
+ for(let i=0;i<=80;i++){const u=i/80,px=x0+u*bw,py=base-Math.sin(Math.PI*u)*amp;i?x.lineTo(px,py):x.moveTo(px,py)}
+ x.stroke();x.shadowBlur=0}
+/* chemistry + topology: fullerenes, Euler V - E + F = 2 */
+function drawC(){
+ const n=+$('cn').value;$('cno').textContent=n;const ro=$('cro'),dots=$('dots');dots.innerHTML='';
+ if(n===22){ro.textContent='Δεν υπάρχει φουλερένιο C₂₂: δεν κλείνει με 12 πεντάγωνα και ένα εξάγωνο.';return}
+ const V=n,E=1.5*n,F=n/2+2,hx=n/2-10;
+ ro.textContent=`C${n}:  κορυφές ${V}, ακμές ${E}, έδρες ${F}  →  V − E + F = ${V-E+F}  ·  πεντάγωνα 12, εξάγωνα ${hx}`;
+ for(let i=0;i<12+hx;i++){const e=document.createElement('i');if(i<12)e.className='p';dots.appendChild(e)}}
+/* linguistics */
+const WORDS=[['nano-','από το ελληνικό νᾶνος, «πολύ μικρός». Στο Διεθνές Σύστημα Μονάδων σημαίνει το ένα δισεκατομμυριοστό (10⁻⁹): ένα νανόμετρο είναι περίπου 80.000 φορές λεπτότερο από μια τρίχα.'],['ἄτομος','αδιαίρετος, αυτό που δεν κόβεται. Το άτομο του Δημόκριτου.'],['γράφειν','γράφω. Ο γραφίτης του μολυβιού σου έδωσε το γραφένιο: ένα μόνο στρώμα του.'],['al-jabr','αραβικά: η συμπλήρωση. Από εδώ η άλγεβρα, το εργαλείο που μετράει τα πλέγματα.'],['quantum','λατινικά: πόσο. Το κβάντο είναι το μικρότερο «πόσο» ενέργειας.']];
+let ci=0;
+function chips(){const c=$('chips');c.innerHTML='';
+ WORDS.forEach((w,i)=>{const b=document.createElement('button');b.textContent=w[0];b.setAttribute('aria-pressed',i===ci);b.onclick=()=>{ci=i;chips()};c.appendChild(b)});
+ $('chipOut').textContent=WORDS[ci][0]+' — '+WORDS[ci][1]}
+$('cn').oninput=drawC;
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{dA();dC();drawC()});
+/* mini game: keep the hut dry */
+let g=null;const J=['Ι-ΑΑΑ!','Ι-ΑΑ! Εγώ δεν φταίω.','Ι-ΑΑΑ… θέλω καρότο.','Ι-ΑΑ! Κλείσ’ την, κρυώνω.'];
+function say(x){$('bt').textContent=x;$('bub').setAttribute('opacity',1);clearTimeout(say.t);say.t=setTimeout(()=>$('bub').setAttribute('opacity',0),2400)}
+function hud(){const k=g?Math.min(10,Math.round(g.w/10)):0;$('gh').textContent=g?`Πόντοι ${Math.floor(g.s)} · νερό ${'▮'.repeat(k)}${'▯'.repeat(10-k)}`:''}
+$('gs').onclick=()=>{if(g){g=null;$('gs').textContent='Παίξε: φύλαξε την τρώγλη';hud();return}
+ g={s:0,w:0,m:15};$('gs').textContent='Σταμάτα';setDoor(false);$('st').textContent='Ο αέρας θα ανοίγει την πόρτα. Πάτα την για να κλείσει, πριν μπει το νερό!';say('Ι-ΑΑΑ! Ξεκινάμε!');hud()};
+setInterval(()=>{if(!g)return;
+ if(!door){g.s+=.25;g.w=Math.max(0,g.w-1);if(Math.random()<.03){setDoor(true);say(J[Math.floor(Math.random()*J.length)])}}
+ else g.w+=W[wi].rain?1.6:.4;
+ if(g.s>=g.m){g.m+=15;say('Ι-ΑΑΑ! Μπράβο!')}
+ if(g.w>=100){const s=Math.floor(g.s);g=null;$('gs').textContent='Παίξε ξανά';setDoor(false);$('st').textContent=`Η τρώγλη πλημμύρισε στους ${s} πόντους. Ο μογλης λέει ότι ήθελε πισίνα.`;say('Ι-ΑΑΑ! Πισίνα!')}
+ hud()},250);
+chips();drawC();dA();dB();dC();setW(0);tick();
+</script>
+</body>
+</html>
